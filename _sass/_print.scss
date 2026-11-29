@@ -32,6 +32,7 @@
   .section { padding-bottom: 0.9rem; }
   .section-head { padding-bottom: 0.4rem; margin-bottom: 0.7rem; border-color: #bbb; }
   .section-num, .entry__role, .skills dt, .entry__when { color: #000; }
+  .preprint { border-color: #bbb; }
 
   .entry {
     grid-template-columns: minmax(0, 1fr) 8rem;
@@ -45,7 +46,7 @@
 
   a { color: #000; text-decoration: none; }
 
-  pre, blockquote, .entry, .section-head { break-inside: avoid; }
+  pre, blockquote, .entry, .section-head, .preprint { break-inside: avoid; }
   h2, h3 { break-after: avoid; }
 
   /* Without this a print triggered while a reveal is pending could emit a

@@ -43,6 +43,13 @@
   color: $accent;
 }
 
+/* Where the line starts the prose instead of describing the page, it sits below
+   the preprint and takes its spacing from that panel rather than from the name. */
+.page__content .page__summary {
+  margin-top: 0;
+  color: $accent;
+}
+
 /* ── Section furniture ─────────────────────────────────────────────── */
 
 .section {
@@ -156,6 +163,40 @@
 
 
 
+
+/* ── Preprint ──────────────────────────────────────────────────────── */
+
+/* The one place the page raises its voice. A hairline panel and nothing else —
+   no label row, no date, no chip — since any of those would turn the opening
+   into a status bar rather than the first thing worth reading. The weight comes
+   from the display face and from setting the prose in full-strength ink. */
+.preprint {
+  margin-bottom: clamp(2rem, 4.5vw, 2.8rem);
+  padding: clamp(1.2rem, 3vw, 1.7rem);
+  border: 1px solid $rule;
+  border-radius: $border-radius;
+  background: $surface;
+
+  /* Undoes the furniture the prose column gives every other h2. */
+  h2 {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    font-size: $size-h2;
+    color: $accent;
+  }
+
+  p { color: $ink; }
+
+  .preprint__subtitle {
+    margin-top: 0.35rem;
+    font-size: $size-small;
+    line-height: 1.4;
+    color: $ink-muted;
+  }
+
+  .preprint__body { margin-top: 0.95rem; }
+}
 
 /* ── Footer strip ──────────────────────────────────────────────────── */
 
