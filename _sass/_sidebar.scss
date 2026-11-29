@@ -182,13 +182,17 @@
 }
 
 @media (max-width: #{$large - 1px}) {
+  /* Stacked below the content there is nothing to sit beside, so the rails
+     start on their own rule rather than running on from the prose. */
   .sidebar {
     max-width: 34rem;
-    padding-top: 2.2rem;
+    margin-top: clamp(2.6rem, 6vw, 3.4rem);
+    padding: 1.5rem 0 2rem;
+    border-top: 1px solid $rule-soft;
   }
 
-  /* Stacked above the content there is nothing below to scroll past, so the cap
-     only hides posts the reader could otherwise see. */
+  /* The list is the last thing on the page at this width, so it stops capping
+     what the reader can see. */
   .post-list { max-height: none; }
 }
 

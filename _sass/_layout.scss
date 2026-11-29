@@ -1,8 +1,7 @@
 /* ==========================================================================
    Layout
-   The theme's two-column body: a sidebar beside a main column. Below the
-   $large breakpoint the sidebar becomes a block at the top and the content
-   follows it.
+   The theme's two-column body: a sidebar beside a main column. The sidebar
+   follows the content in the markup, so below $large it simply sits beneath it.
    ========================================================================== */
 
 #main {
@@ -16,14 +15,19 @@
     display: grid;
     /* The sidebar is its own column; the main column takes what is left. */
     grid-template-columns: $sidebar-w minmax(0, 1fr);
+    grid-template-areas: "sidebar content";
     column-gap: $sidebar-gap;
     align-items: start;
   }
 }
 
+.sidebar { grid-area: sidebar; }
+.page, .post { grid-area: content; }
+
 .layout--no-sidebar {
   @media screen and (min-width: $large) {
     grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "content";
     max-width: 46rem;
   }
 }
