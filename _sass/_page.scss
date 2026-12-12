@@ -12,7 +12,8 @@
   }
 }
 
-.page__inner { max-width: 48rem; }
+/* The hero supplies the opening space on the homepage. */
+.page--home { padding-top: 0; }
 
 .page__head { margin-bottom: clamp(1.4rem, 3vw, 2rem); }
 
@@ -43,28 +44,41 @@
   color: $accent;
 }
 
-/* Where the line starts the prose instead of describing the page, it sits below
-   the preprint and takes its spacing from that panel rather than from the name. */
-.page__content .page__summary {
-  margin-top: 0;
-  color: $accent;
-}
-
 /* ── Section furniture ─────────────────────────────────────────────── */
 
 .section {
   padding-bottom: $band;
 
   &:last-child { padding-bottom: 1rem; }
+
+  /* Wider windows read the label as a margin note beside the prose. */
+  @media screen and (min-width: $large) {
+    display: grid;
+    grid-template-columns: $section-label-w minmax(0, $measure);
+    column-gap: $section-gap;
+    align-items: start;
+  }
+
+  /* Narrower ones centre the section block itself but keep the text left. */
+  @media screen and (max-width: #{$large - 1}) {
+    max-width: $measure;
+    margin-inline: auto;
+  }
 }
+
+.section-body { min-width: 0; }
 
 .section-head {
   display: flex;
   align-items: baseline;
   gap: 0.9rem;
   padding-bottom: 0.9rem;
-  margin-bottom: clamp(1.3rem, 2.6vw, 1.9rem);
+  margin-bottom: clamp(1rem, 2.2vw, 1.6rem);
   border-bottom: 1px solid $rule;
+
+  @media screen and (min-width: $large) {
+    margin-bottom: 0;
+  }
 
   h2 {
     font-size: $size-h2;
@@ -85,6 +99,14 @@
   }
 }
 
+/* The section head supplies the rule, so the prose heading's underline and top
+   margin are suppressed where the two meet. */
+.page__content .section-head h2 {
+  margin-top: 0;
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
 @media (max-width: $medium-wide) {
   .section-head {
     flex-wrap: wrap;
@@ -97,7 +119,7 @@
 .page__content {
   p { color: $ink-muted; }
 
-  > p + p { margin-top: 1.1rem; }
+  p + p { margin-top: 1.1rem; }
 
   h2 {
     margin-top: clamp(2rem, 4.5vw, 2.8rem);
@@ -118,7 +140,7 @@
 
   li + li { margin-top: 0.5rem; }
 
-  /* Only the bottom half matters when a list ends a section. */
+  /* Only the bottom half matters when a list ends the content. */
   > ul:last-child, > ol:last-child { margin-bottom: 0; }
   li::marker { color: $accent; }
 
@@ -164,56 +186,151 @@
 
 
 
-/* ── Preprint ──────────────────────────────────────────────────────── */
+/* ── Update ────────────────────────────────────────────────────────── */
 
-/* The one place the page raises its voice. A hairline panel and nothing else —
-   no label row, no date, no chip — since any of those would turn the opening
-   into a status bar rather than the first thing worth reading. The weight comes
-   from the display face and from setting the prose in full-strength ink. */
-.preprint {
-  margin-bottom: clamp(2rem, 4.5vw, 2.8rem);
-  padding: clamp(1.2rem, 3vw, 1.7rem);
-  border: 1px solid $rule;
-  border-radius: $border-radius;
-  background: $surface;
+/* An update is a dated entry, not a card: hairlines and a quiet date line
+   above the prose. */
+.update {
+  padding-block: clamp(1.1rem, 2.6vw, 1.5rem);
+  border-top: 1px solid $rule;
 
-  /* Undoes the furniture the prose column gives every other h2. */
-  h2 {
-    margin: 0;
-    padding: 0;
-    border: 0;
-    font-size: $size-h2;
-    color: $accent;
-  }
+  /* The last entry closes the run rather than every entry drawing its own box. */
+  &:last-child { border-bottom: 1px solid $rule; }
 
   p { color: $ink; }
+}
 
-  .preprint__subtitle {
-    margin-top: 0.35rem;
-    font-size: $size-small;
-    line-height: 1.4;
-    color: $ink-muted;
-  }
+.update__date {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-family: $font-body;
+  font-size: $size-meta;
+  letter-spacing: 0.03em;
+  color: $accent;
+}
 
-  .preprint__body { margin-top: 0.95rem; }
+/* ── CV lists ──────────────────────────────────────────────────────── */
+
+.cv-list { list-style: none; }
+
+/* The prose column indents every list; the CV lists sit flush with the text. */
+.page__content .cv-list {
+  margin: 0;
+  padding: 0;
+}
+
+.cv-list .cv-item { margin: 0; }
+
+.cv-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: clamp(1.25rem, 4vw, 2.5rem);
+  align-items: baseline;
+  padding-block: 0.9rem;
+
+  & + & { border-top: 1px solid $rule-soft; }
+  &:first-child { padding-top: 0; }
+  &:last-child { padding-bottom: 0; }
+}
+
+.cv-item--undated {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.cv-item__line {
+  margin: 0;
+  color: $ink-muted;
+}
+
+.cv-item__title {
+  font-family: $font-display;
+  font-size: $size-h3;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: $ink;
+}
+
+.cv-item a.cv-item__title {
+  color: $accent;
+  text-decoration: none;
+  transition: color $transition;
+
+  &:hover { color: $accent-deep; text-decoration: underline; text-underline-offset: 3px; }
+}
+
+.cv-item__org { color: $ink-muted; }
+
+.cv-item__date {
+  font-family: $font-body;
+  font-size: $size-meta;
+  letter-spacing: 0.03em;
+  color: $ink-faint;
+  white-space: nowrap;
+  text-align: right;
+}
+
+.cv-item .cv-item__orgline {
+  grid-column: 1 / -1;
+  margin-top: 0.1rem;
+  font-size: $size-small;
+  line-height: 1.45;
+  color: $ink-muted;
+}
+
+.cv-item .cv-item__note {
+  grid-column: 1 / -1;
+  margin-top: 0.2rem;
+  font-size: $size-small;
+  line-height: 1.5;
+  color: $ink-muted;
+}
+
+@media screen and (max-width: $small) {
+  .cv-item { grid-template-columns: minmax(0, 1fr); }
+  .cv-item__date { margin-top: 0.15rem; text-align: left; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cv-item a.cv-item__title { transition: none; }
+}
+
+/* Misc subsections: headings sit on their own line, body follows. */
+.subsection + .subsection { margin-top: clamp(1.2rem, 2.4vw, 1.8rem); }
+
+.subsection h3 {
+  margin: 0;
+  font-family: $font-display;
+  font-size: $size-h3;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.subsection ul {
+  margin: 0.35rem 0 0;
+  padding-left: 1.1rem;
+  color: $ink-muted;
+}
+
+.subsection li + li { margin-top: 0.3rem; }
+
+/* A single publication is set as a citation rather than a CV row. */
+.citation {
+  padding-left: 1.4rem;
+  text-indent: -1.4rem;
+  color: $ink-muted;
 }
 
 /* ── Footer strip ──────────────────────────────────────────────────── */
 
 .site-footer {
-  margin-top: $band;
+  margin-top: clamp(2rem, 4vw, 3rem);
   border-top: 1px solid $rule;
 }
 
 .site-footer__inner {
-  max-width: $container;
-  margin: 0 auto;
-  padding: 1.4rem 1.2rem 2rem;
-
-  @media screen and (min-width: $large) {
-    padding-left: 2rem;
-    padding-right: 2rem;
-  }
+  padding-block: 1.4rem 2rem;
 }
 
 .site-footer__note {

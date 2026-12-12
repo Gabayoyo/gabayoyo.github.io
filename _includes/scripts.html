@@ -38,6 +38,72 @@
     window.addEventListener('resize', revealSkipped, { passive: true });
   }
 
+  // The homepage masthead names the section under the bar. Only the homepage
+  // has sections, so other pages skip the whole block.
+  (function () {
+    var sections = Array.prototype.slice.call(document.querySelectorAll('.section[id]'));
+    var nav = document.querySelector('.masthead__sections');
+    var masthead = document.querySelector('.masthead');
+
+    if (!sections.length || !nav) return;
+
+    var links = Array.prototype.slice.call(nav.querySelectorAll('a[data-section]'));
+    var current = null;
+    var ticking = false;
+
+    var revealLink = function (link) {
+      if (nav.scrollWidth <= nav.clientWidth) return;
+      // Only the bar scrolls; scrollIntoView would also move the page.
+      var linkBox = link.getBoundingClientRect();
+      var navBox = nav.getBoundingClientRect();
+      var centred = nav.scrollLeft + (linkBox.left - navBox.left) - (nav.clientWidth - linkBox.width) / 2;
+      nav.scrollLeft = Math.max(0, Math.min(centred, nav.scrollWidth - nav.clientWidth));
+    };
+
+    var setCurrent = function (id) {
+      if (id === current) return;
+      current = id;
+
+      links.forEach(function (link) {
+        if (link.getAttribute('data-section') === id) {
+          link.setAttribute('aria-current', 'location');
+          revealLink(link);
+        } else {
+          link.removeAttribute('aria-current');
+        }
+      });
+    };
+
+    var update = function () {
+      ticking = false;
+
+      var line = (masthead ? masthead.offsetHeight : 0) + 24;
+      var atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+      var active = null;
+
+      if (atBottom) {
+        active = sections[sections.length - 1].id;
+      } else {
+        sections.forEach(function (section) {
+          if (section.getBoundingClientRect().top <= line) active = section.id;
+        });
+      }
+
+      setCurrent(active);
+    };
+
+    var request = function () {
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(update);
+    };
+
+    window.addEventListener('scroll', request, { passive: true });
+    window.addEventListener('resize', request, { passive: true });
+    window.addEventListener('hashchange', request);
+    update();
+  })();
+
   var year = document.getElementById('year');
   if (year) year.textContent = new Date().getFullYear();
 

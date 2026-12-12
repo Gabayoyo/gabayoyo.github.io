@@ -7,8 +7,8 @@
 @media print {
   @page { margin: 15mm 14mm; }
 
-  .masthead, .grain, .skip, .progress, .site-footer, .sidebar, .slot,
-  .post__nav, .slot { display: none !important; }
+  .masthead, .grain, .skip, .progress, .site-footer, .slot,
+  .post__nav, .slot, .socials { display: none !important; }
 
   body {
     background: #fff;
@@ -23,16 +23,23 @@
     padding: 0;
   }
 
-  .page, .post { padding: 0; }
+  .page, .post { padding: 0; max-width: none; margin: 0; }
   .page__inner, .post__head, .post__content { max-width: none; }
 
-  .page__title, .post__title { font-size: 22pt; }
+  .page__title, .post__title, .hero__title { font-size: 22pt; }
   .page__summary, .post__lead { margin-top: 0.4rem; max-width: none; color: #000; font-style: normal; }
+  .hero__meta, .update__date { color: #000; }
 
-  .section { padding-bottom: 0.9rem; }
+  /* The section grid becomes a single printed column. */
+  .section {
+    display: block;
+    max-width: none;
+    margin: 0;
+    padding-bottom: 0.9rem;
+  }
   .section-head { padding-bottom: 0.4rem; margin-bottom: 0.7rem; border-color: #bbb; }
   .section-num, .entry__role, .skills dt, .entry__when { color: #000; }
-  .preprint { border-color: #bbb; }
+  .update { border-color: #bbb; }
 
   .entry {
     grid-template-columns: minmax(0, 1fr) 8rem;
@@ -41,12 +48,18 @@
     border-color: #ddd;
   }
 
+  .cv-item { break-inside: avoid; }
+  .cv-item + .cv-item { border-color: #ddd; }
+  .cv-item__title, .cv-item__org, .cv-item__date,
+  .cv-item__note, .cv-item .cv-item__orgline, .cv-item__sep { color: #000; }
+  .cv-item a.cv-item__title { color: #000 !important; transition: none; }
+
   .entry__body, .page__content p, .post__content p, .skills dd { color: #000; }
   .skills dd { padding-bottom: 0.5rem; }
 
   a { color: #000; text-decoration: none; }
 
-  pre, blockquote, .entry, .section-head, .preprint { break-inside: avoid; }
+  pre, blockquote, .entry, .section-head, .update { break-inside: avoid; }
   h2, h3 { break-after: avoid; }
 
   /* Without this a print triggered while a reveal is pending could emit a

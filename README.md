@@ -20,7 +20,7 @@ requires a restart** — the config is read once at boot, so a running server wi
 
 ## Structure
 
-- `index.md` — the About page, served at `/`
+- `index.md` — the homepage, served at `/`
 - `blog.md`, `_posts/` — the blog index and posts
 - `_includes/`, `_layouts/`, `_sass/` — shared markup, page templates and styling
 - `files/` — static assets (the CV and project report), served at `/files/`

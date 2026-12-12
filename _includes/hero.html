@@ -1,0 +1,11 @@
+<header class="hero">
+  <h1 class="hero__title">{{ page.title }}</h1>
+
+  {% if site.author.degree or site.author.employer %}
+    <p class="hero__meta">
+      <span>{% if site.author.degree %}{{ site.author.degree }}{% endif %}{% if site.author.degree and site.author.employer %} at {% endif %}{% if site.author.employer %}{{ site.author.employer }}{% endif %}</span>
+    </p>
+  {% endif %}
+
+  {% include socials.html %}
+</header>

@@ -1,33 +1,27 @@
 /* ==========================================================================
    Layout
-   The theme's two-column body: a sidebar beside a main column. The sidebar
-   follows the content in the markup, so below $large it simply sits beneath it.
+   One centred shell holds the masthead, the page and the footer. Pages cap
+   their own reading measure inside it; the homepage keeps the full width for
+   its label-and-content section grid.
    ========================================================================== */
 
-#main {
-  max-width: $container;
-  margin: 0 auto;
-  padding: 0 1.2rem;
-  display: block;
+.shell {
+  width: 100%;
+  max-width: $shell-w;
+  margin-inline: auto;
+  padding-inline: 1.2rem;
 
   @media screen and (min-width: $large) {
-    padding: 0 2rem;
-    display: grid;
-    /* The sidebar is its own column; the main column takes what is left. */
-    grid-template-columns: $sidebar-w minmax(0, 1fr);
-    grid-template-areas: "sidebar content";
-    column-gap: $sidebar-gap;
-    align-items: start;
+    padding-inline: 2rem;
   }
 }
 
-.sidebar { grid-area: sidebar; }
-.page, .post { grid-area: content; }
+.page,
+.post {
+  max-width: $page-w;
+  margin-inline: auto;
+}
 
-.layout--no-sidebar {
-  @media screen and (min-width: $large) {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: "content";
-    max-width: 46rem;
-  }
+.page--home {
+  max-width: $shell-w;
 }

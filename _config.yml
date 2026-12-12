@@ -1,7 +1,8 @@
 # Site settings
 # ----------------------------------------------------------------------------
-# The site title doubles as the masthead wordmark and the Home link.
-title: "Aaron Gabayoyo's homepage"
+# The site title names the browser tab and the homepage; the masthead carries
+# the section links rather than a wordmark.
+title: "Aaron Gabayoyo's Homepage"
 title_separator: "—"
 name: "Aaron Gabayoyo"
 description: "Personal homepage for Aaron Gabayoyo"
@@ -9,16 +10,14 @@ url: "https://gabayoyo.github.io"
 repository: "Gabayoyo/gabayoyo.github.io"
 locale: "en-GB"
 
-# Author identity. `name` appears in the masthead and as the About page's
-# heading. The sidebar's Info block reads `employer` and `degree` on one row and
-# `role` beneath; the Contact block reads the accounts. Any of them empty drops
-# its row without leaving a gap.
+# Author identity. The homepage hero sets `degree` at `employer`, and the
+# socials read the accounts. Any of them empty drops its item without leaving a
+# gap.
 author:
   name: "Aaron Gabayoyo"
-  bio: "Final-year MInf Informatics, University of Edinburgh. Compilers, IR and testing."
-  employer: "University of Edinburgh"
-  degree: "MInf (Master of Informatics)"
-  role: "Compiler Engineer"
+  bio: "Final-year Master in Informatics, University of Edinburgh. Compilers, IR and testing."
+  employer: "the University of Edinburgh"
+  degree: "Master of Informatics"
   email: "aarongaba05@gmail.com"
   github: "Gabayoyo"
   x: "agabayoyo_"        # without the @
@@ -54,15 +53,13 @@ plugins:
   - jekyll-sitemap
 
 # Front-matter defaults, so a post file only has to carry its own content. A new
-# post needs `title`, `description`, `date` — everything below is supplied here,
-# and the site's author, sidebar and contact details all come from this file.
+# post needs `title`, `description`, `date`; the layout below is supplied here.
 defaults:
   - scope:
       path: ""
       type: posts
     values:
       layout: post
-      author_profile: true
   - scope:
       path: ""
       type: pages

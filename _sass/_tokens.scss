@@ -50,24 +50,26 @@ $size-body  : clamp(1.08rem, 1.25vw, 1.2rem);
 $size-small : clamp(0.98rem, 1.08vw, 1.06rem);
 $size-meta  : clamp(0.78rem, 0.9vw, 0.86rem);
 
-/* Layout. The container is minimal-mistakes' 1280px, which is what makes an
-   academicpages site read as a document rather than a full-bleed landing page. */
-$container    : 1280px;
-$sidebar-w    : 232px;
-$sidebar-gap  : clamp(2.5rem, 6vw, 5rem);
+/* Layout. The shell caps the masthead, footer and page together, so the nav and
+   the prose share one edge. The homepage's sections pair a fixed label column
+   with a capped reading measure. */
+$shell-w         : 66rem;
+$page-w          : 56rem;
 /* Wide enough that the larger body size does not run to sixty-odd characters a
    line, which is where a line stops being easy to track back from. */
-$measure      : 45rem;
-$masthead-h   : 64px;
-$band         : clamp(3rem, 7vw, 5rem);
+$measure         : 45rem;
+$section-label-w : 13rem;
+$section-gap     : clamp(2rem, 4vw, 3.5rem);
+$masthead-h      : 64px;
+$band            : clamp(2.25rem, 4.5vw, 3.5rem);
 
 $border-radius : 3px;
 $ease          : cubic-bezier(0.16, 1, 0.3, 1);
 $transition    : 0.25s #{$ease};
 
 /* Breakpoints, matching the theme's own naming so the intent stays readable.
-   $large is the only one that matters: it is where the sidebar becomes a
-   column rather than a block above the content. */
+   $large is the only one that matters: it is where a homepage section stops
+   stacking and puts its label beside the content. */
 $small        : 600px;
 $medium-wide  : 900px;
 $large        : 925px;
